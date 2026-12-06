@@ -6,12 +6,19 @@
     (it "returns the product of the values in a list of numbers"
       (expect equal? (multiply-list '(2 4 6)) 48)))
 
+  (describe "take-right"
+    (it "returns N items from the back of a list when the list is >= N in length"
+      (expect equal? (take-right '(1 2 3 4 5) 3) '(3 4 5)))
+    (it "returns an empty list when the count is zero"
+      (expect null? (take-right '(a b) 0))))
+
   (describe "take"
     (it "returns N items from the front of a list when the list is >= N in length"
       (expect equal? (take '(1 2 3 4 5) 3) '(1 2 3)))
     (it "returns an empty list when the count is zero"
       (expect null? (take '(a b) 0))))
-
+  
+  
   (describe "alist-keys"
     (it "returns a list of the keys of an alist"
       (expect equal? (alist-keys '((1 . 2) (2 . 4) (3 . 6)))
@@ -59,9 +66,17 @@
   (describe "multiply-three-most-frequent-ids"
     (it "multiplies the three most frequent IDs in the puzzle example"
       (define puzzle-example-ids '(57 57 55 57 76 78 57 45 43 78 43
-                                  76 43 78 57 45 57 76 43 43 76))
+                                      76 43 78 57 45 57 76 43 43 76))
       (define puzzle-example-answer 186276)
       (expect equal? (multiply-three-most-frequent-ids puzzle-example-ids)
+              puzzle-example-answer)))
+
+  (describe "multiply-three-least-frequent-ids"
+    (it "multiplies the three lesst frequent IDs in the puzzle example"
+      (define puzzle-example-ids '(57 57 55 57 76 78 57 45 43 78 43
+                                      76 43 78 57 45 57 76 43 43 76))
+      (define puzzle-example-answer 193050)
+      (expect equal? (multiply-three-least-frequent-ids puzzle-example-ids)
               puzzle-example-answer)))
 
   (describe "chars->ids"

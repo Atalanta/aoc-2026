@@ -9,6 +9,11 @@
       (quote ())
       (cons (car list) (take (cdr list) (- number 1)))))
 
+(define (take-right list number)
+  (if (equal? (length list) number)
+      list
+      (take-right (cdr list) number)))
+
 (define (alist-keys alist)
   (if (null? alist)
       '()
@@ -62,3 +67,8 @@
   (multiply-list
    (alist-keys
     (take (sort-desc (frequency-table ids)) 3))))
+
+(define (multiply-three-least-frequent-ids ids)
+  (multiply-list
+   (alist-keys
+    (take-right (sort-desc (frequency-table ids)) 3))))

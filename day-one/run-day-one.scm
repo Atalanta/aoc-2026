@@ -9,3 +9,5 @@
 
 (display (multiply-three-most-frequent-ids (chars->ids puzzle-input)))
 (newline)
+(display (multiply-three-least-frequent-ids (chars->ids puzzle-input)))
+(newline)
